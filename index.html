@@ -26,8 +26,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #7FD6B3;outline-offse
 .sub{font-size:13px;font-weight:700;color:var(--mut)}
 .live{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mut)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--mn);box-shadow:0 0 0 4px var(--mint)}
-.grid{display:grid;grid-template-columns:280px 400px minmax(0,1fr);gap:22px;padding:18px 24px 26px;max-width:1700px;margin:0 auto}
-@media(max-width:1250px){.grid{grid-template-columns:minmax(0,1fr) 400px}.ggbcol{grid-column:1/-1}}
+.grid{display:grid;grid-template-columns:400px minmax(0,1fr);align-items:start;gap:22px;padding:18px 24px 26px;max-width:1700px;margin:0 auto}
+.cajacol{grid-column:1/-1}
+@media(max-width:1020px){.grid{grid-template-columns:minmax(0,1fr)}.phone{max-width:420px;margin:0 auto;width:100%}}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);padding:14px}.phone{max-width:420px;margin:0 auto;width:100%}}
 .lab{margin:0 0 10px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 </style>
@@ -149,10 +150,12 @@ footer.ft .wrap{display:flex;justify-content:space-between;align-items:center;ga
 
 <main class="grid" style="padding-top:8px">
 <style>
-.pos{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:26px;background:var(--ink);color:#fff;box-shadow:0 18px 36px rgba(27,43,37,.2)}
+.pos{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;padding:14px;border-radius:26px;background:var(--ink);color:#fff;box-shadow:0 18px 36px rgba(27,43,37,.2)}
 .pos .box{padding:12px 14px;border-radius:18px;background:#24372F}
 .pos small{font-size:12px;font-weight:700;color:#C9E8DB}
-.ptile{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid #24372F;background:#24372F;color:#fff;font-weight:900;font-size:14px}
+.pg{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 14px;border-radius:18px;background:#24372F}
+.ptile small{display:block;font-size:11px;font-weight:700;color:#C9E8DB}
+.ptile{flex:1 1 120px;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 10px;text-align:left;border-radius:14px;border:2px solid #24372F;background:#24372F;color:#fff;font-weight:900;font-size:14px}
 .ptile.on{background:#2A8A68;border-color:#A8F0D1}
 .qb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .qb button{height:48px;border:0;border-radius:14px;background:var(--mn);color:#fff;font-weight:900}
@@ -161,7 +164,7 @@ footer.ft .wrap{display:flex;justify-content:space-between;align-items:center;ga
 .ghost{height:44px;border:1.5px solid #3C5248;border-radius:14px;background:transparent;color:#E6F5EE;font-weight:800}
 .bar{height:8px;border-radius:4px;background:#3C5248}.bar>i{display:block;height:8px;border-radius:4px;background:#A8F0D1}
 </style>
-<section aria-labelledby="lab-caja">
+<section class="cajacol" aria-labelledby="lab-caja">
   <p class="lab" id="lab-caja">1 · Caja registradora</p>
   <div class="pos" id="pos"></div>
 </section>
@@ -262,7 +265,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th{font-size:
 .act.o{background:#fff;border:1.5px solid #C9D6D0;color:var(--ink)}
 .day{flex:1 1 160px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--mut)}
 .day .tr{flex:1;height:8px;border-radius:4px;background:var(--line)}.day .tr i{display:block;height:8px;border-radius:4px;background:var(--mn)}
-#ggbWrap{position:relative;height:560px}
+#ggbWrap{position:relative;height:600px}
 #ggb{width:100%;height:100%}
 #fb{position:absolute;inset:0;display:none;padding:14px;background:#fff}
 .guide{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FBFDFC,#F4FAF7)}
@@ -298,8 +301,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th{font-size:
       <button class="act o" id="reset">↺ Reiniciar</button>
       <div class="day"><span>8:00</span><div class="tr"><i id="dayBar"></i></div><span>20:00</span><b id="tLab" style="color:var(--dk)"></b></div>
     </div>
-    <div class="guide" id="guide" aria-live="polite"></div>
     <div id="ggbWrap"><div id="ggb"></div><div id="fb"></div></div>
+    <div class="guide" id="guide" style="border-top:1px solid var(--line)" aria-live="polite"></div>
     <div class="res" id="res"></div>
     <div class="bridge" aria-live="polite"><b>App ⇄ GeoGebra</b><span id="log">—</span></div>
   </div>
@@ -382,17 +385,11 @@ const set = (patch) => { Object.assign(cur(), patch); render(); };
 function renderPos() {
   const p = cur(), c = calc(p);
   $('pos').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center"><b>Caja · Mesón</b><span class="tag" style="background:#2A3D35">Simulada</span></div>
-    <div class="box" style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:30px;font-weight:900">${fmtH(st.t)}</span><small>abierto 8:00–20:00</small></div>
-    <small>Producto vendido</small>
-    <div style="display:flex;flex-direction:column;gap:8px">${keys().map((k) => `<button class="ptile ${k === st.sel ? 'on' : ''}" data-pick="${k}"><span style="display:flex;align-items:center;gap:10px"><span class="ph ph-${k}" aria-hidden="true" style="width:30px;height:30px;border-radius:9px;flex:none"></span>${esc(st.prods[k].short)}</span><small>${st.prods[k].sold} vendidas</small></button>`).join('')}</div>
-    <div class="qb"><button data-sell="1">+1</button><button data-sell="5">+5</button><button data-sell="10">+10</button></div>
-    <div style="display:flex;gap:8px"><input class="pin" id="qty" type="number" min="0" inputmode="numeric" placeholder="Cantidad" aria-label="Cantidad vendida"><button class="act" id="reg" style="background:#A8F0D1;color:#1B2B25">Registrar</button></div>
-    <button class="ghost" id="hour">Avanzar 1 hora</button>
-    ${st.t >= 20 ? `<button class="ghost" id="newDay" style="border-color:#A8F0D1;color:#A8F0D1">Cerrar día y empezar otro</button>` : ''}
-    <div class="box"><small>${esc(p.short)} · vendidas hoy</small><div style="font-size:28px;font-weight:900">${p.sold} <small>de ${p.D} esperadas</small></div><div class="bar" style="margin-top:6px"><i style="width:${Math.min(100, p.sold / p.D * 100)}%"></i></div></div>
-    <small>Cada venta descuenta el stock en la app y se envía a GeoGebra.</small>
-    <small style="color:#A8F0D1">En un local real: conexión con su sistema de ventas.</small>`;
+    <div class="pg" style="flex:0 0 190px;background:#2A8A68"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">Caja · Mesón</b><span class="tag" style="height:22px;font-size:10px;background:#1B2B25">Simulada</span></div><span style="font-size:34px;font-weight:900;line-height:1">${fmtH(st.t)}</span><small>abierto 8:00–20:00</small></div>
+    <div class="pg" style="flex:2 1 380px"><small>Producto vendido</small><div style="display:flex;gap:8px;flex-wrap:wrap">${keys().map((k) => `<button class="ptile ${k === st.sel ? 'on' : ''}" data-pick="${k}"><span class="ph ph-${k}" aria-hidden="true" style="width:34px;height:34px;border-radius:10px;flex:none"></span><span style="font-size:13px;line-height:1.2">${esc(st.prods[k].short)}<small>${st.prods[k].sold} vendidas</small></span></button>`).join('')}</div></div>
+    <div class="pg" style="flex:1 1 260px"><small>Registrar venta</small><div class="qb"><button data-sell="1">+1</button><button data-sell="5">+5</button><button data-sell="10">+10</button></div><div style="display:flex;gap:8px"><input class="pin" id="qty" type="number" min="0" inputmode="numeric" placeholder="Cantidad" aria-label="Cantidad vendida"><button class="act" id="reg" style="background:#A8F0D1;color:#1B2B25">Registrar</button></div></div>
+    <div class="pg" style="flex:1 1 220px"><small>${esc(p.short)} · vendidas hoy</small><div style="font-size:28px;font-weight:900;line-height:1">${p.sold} <small>de ${p.D}</small></div><div class="bar"><i style="width:${Math.min(100, p.sold / p.D * 100)}%"></i></div>
+      <div style="display:flex;gap:8px"><button class="ghost" id="hour" style="flex:1;height:40px">Avanzar 1 hora</button>${st.t >= 20 ? `<button class="ghost" id="newDay" style="flex:1;height:40px;border-color:#A8F0D1;color:#A8F0D1">Cerrar día</button>` : ''}</div></div>`;
 }
 function sell(n) { const p = cur(), c = calc(p); const ns = Math.min(c.avail, p.sold + n); p.sold = ns; p.hist.push([st.t, c.avail - ns]); toast(`Caja · +${n} ${p.short} → stock ${c.avail - ns}`); render(); }
 function nextHour() { st.t = Math.min(20, st.t + 1); keys().forEach((k) => { const p = st.prods[k]; p.hist.push([st.t, calc(p).stock]); }); render(); }
@@ -693,7 +690,7 @@ function drawFallback() {
       svg = c.terms.map((v, i) => `<line x1="${g.X(i + 1)}" y1="${g.Y(0)}" x2="${g.X(i + 1)}" y2="${g.Y(v)}" stroke="${i < p.wk ? '#2F9E77' : '#D5EFE5'}" stroke-width="14" stroke-linecap="round"/><circle cx="${g.X(i + 1)}" cy="${g.Y(v)}" r="7" fill="#1F7A5A"/><text x="${g.X(i + 1)}" y="${g.Y(v) - 12}" text-anchor="middle" font-size="12" font-weight="800">${v}</text>`).join('');
     }
   }
-  fb.innerHTML = `<div class="k" style="color:#9D174D;margin-bottom:6px">${esc(fb.dataset.msg || '')}</div><b>${esc(title)}</b><svg width="${w}" height="${h}" overflow="visible" role="img" aria-label="${esc(title)}"><line x1="${pad}" y1="${h - 20}" x2="${w - 10}" y2="${h - 20}" stroke="#9AA8A2"/><line x1="${pad}" y1="10" x2="${pad}" y2="${h - 20}" stroke="#9AA8A2"/><text x="${w - 12}" y="${h - 4}" text-anchor="end" font-size="11" font-weight="800" fill="#5B6E66">${axl[0]} →</text><text x="${pad + 6}" y="20" font-size="11" font-weight="800" fill="#5B6E66">↑ ${axl[1]}</text>${svg}</svg>`;
+  fb.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><b style="font-size:16px">${esc(title)}</b><span class="chip" style="background:#FCEEF3;color:#9D174D;box-shadow:none;font-size:11px">Vista de respaldo · en Netlify carga GeoGebra</span></div><svg width="${w}" height="${h}" overflow="visible" role="img" aria-label="${esc(title)}"><line x1="${pad}" y1="${h - 20}" x2="${w - 10}" y2="${h - 20}" stroke="#9AA8A2"/><line x1="${pad}" y1="10" x2="${pad}" y2="${h - 20}" stroke="#9AA8A2"/><text x="${w - 12}" y="${h - 4}" text-anchor="end" font-size="11" font-weight="800" fill="#5B6E66">${axl[0]} →</text><text x="${pad + 6}" y="20" font-size="11" font-weight="800" fill="#5B6E66">↑ ${axl[1]}</text>${svg}</svg>`;
 }
 function renderRes() {
   const p = cur(), c = calc(p);
